@@ -1,0 +1,8 @@
+{
+ "_doc": "The walks the page plays (scripts/build_walks.py). Each is one stretch of a recording, from..to in the source's frames (EgoWalk 5 a second, GrandTour's front camera 10); the page asks, at its moments, every question of the paper's real sets (paper.json tasks) on that stretch: the questions on a single frame whose frame lies in it (a goal photo too), and, for a walk with a route (the case of the progress release; EgoWalk only), the questions about the walk so far of that route whose walk so far lies in it. fps and bitrate: the video's, when not those of video. market is the walk Fig. tasks shows (Figures/tasks/items.js, sofar_maps.c1); summit is the GrandTour stretch with both the questions about now and about next, on an alpine terrace (2024-11-02-17-10-25). Kept for another time: store, sofar_maps.s10 of Figures/samples/pins.json, EgoWalk 2024_07_19__17_39_56, route map-route-ef448b4a47bc6dd7e7aeff0a, frames 440-650.",
+ "video": {"fps": 15, "width": 960, "bitrate": 1900000},
+ "walks": [
+  {"id": "market", "label": "A supermarket", "source": "EgoWalk", "episode": "2024_07_09__15_48_44", "route": "map-route-3ba49298c23f526d27b4f7e3", "from": 150, "to": 545},
+  {"id": "summit", "label": "An alpine terrace", "source": "GrandTour", "episode": "2024-11-02-17-10-25", "from": 140, "to": 1210, "fps": 20, "bitrate": 1600000}
+ ]
+}

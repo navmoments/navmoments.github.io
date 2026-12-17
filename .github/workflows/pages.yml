@@ -1,0 +1,44 @@
+# The preprint's page on GitHub Pages (navmoments/navmoments.github.io): npm run preprint, from this repo alone (the
+# authors and the PDF are in preprint/), then deployed. Run by hand (Actions > pages > Run workflow). The build always
+# runs, so a run checks the page builds; it is deployed only once the repository variable PAGES is "on", after the
+# site has been approved and Pages enabled: a Pages site is public, whatever the repository's visibility, except under
+# GitHub Enterprise Cloud.
+name: pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run preprint
+      - name: no author on the anonymous page, and the preprint's page has them
+        run: |
+          npm run build
+          ! grep -rqa "Zeyu Jiang" dist
+          grep -rqa "Zeyu Jiang" dist-preprint/assets
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-preprint
+  deploy:
+    needs: build
+    if: ${{ vars.PAGES == 'on' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

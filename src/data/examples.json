@@ -1,0 +1,130 @@
+{
+ "draw": {
+  "chips": [
+   {
+    "text": "quadruped",
+    "ok": null,
+    "color": "rgb(124, 92, 240)"
+   },
+   {
+    "text": "a legal path",
+    "ok": true,
+    "color": null
+   }
+  ]
+ },
+ "judge": {
+  "chips": [
+   {
+    "text": "wheeled robot",
+    "ok": false,
+    "color": "rgb(10, 162, 194)"
+   },
+   {
+    "text": "quadruped",
+    "ok": true,
+    "color": "rgb(124, 92, 240)"
+   }
+  ]
+ },
+ "openings": {
+  "chips": [
+   {
+    "text": "2 frontiers of 11 edges",
+    "ok": null,
+    "color": null
+   }
+  ]
+ },
+ "goal": {
+  "chips": [
+   {
+    "text": "the walker went",
+    "ok": true,
+    "color": null
+   }
+  ],
+  "inset": "goal photo"
+ },
+ "step": {
+  "frames": 4,
+  "plan": [
+   {
+    "n": "0",
+    "text": "turn around to your left",
+    "current": false,
+    "edited": false,
+    "given": null
+   },
+   {
+    "n": "1",
+    "text": "turn around to your right",
+    "current": false,
+    "edited": false,
+    "given": null
+   },
+   {
+    "n": "2",
+    "text": "to the wire-basket snack shelf end, turn around to your left",
+    "current": false,
+    "edited": false,
+    "given": null
+   },
+   {
+    "n": "3",
+    "text": "turn around to your right",
+    "current": false,
+    "edited": false,
+    "given": null
+   },
+   {
+    "n": "4",
+    "text": "to the yellow dog food promo stand, turn around to your left",
+    "current": true,
+    "edited": false,
+    "given": null
+   }
+  ]
+ },
+ "left": {
+  "same": "the same frames, with a changed plan:",
+  "plan": [
+   {
+    "n": "0",
+    "text": "turn around to your left",
+    "current": false,
+    "edited": false,
+    "given": null
+   },
+   {
+    "n": "1",
+    "text": "turn around to your right",
+    "current": false,
+    "edited": false,
+    "given": null
+   },
+   {
+    "n": "2",
+    "text": "to the wire-basket snack shelf end, turn around to your left",
+    "current": false,
+    "edited": true,
+    "given": "plan given: to the decorated Christmas tree, turn around to your left"
+   },
+   {
+    "n": "3",
+    "text": "turn around to your right",
+    "current": false,
+    "edited": false,
+    "given": null
+   },
+   {
+    "n": "4",
+    "text": "to the yellow dog food promo stand, turn around to your left",
+    "current": false,
+    "edited": false,
+    "given": null
+   }
+  ]
+ },
+ "aspect": 1.8928571428571428
+}

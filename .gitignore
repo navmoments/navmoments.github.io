@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.cache/
+*.sb-*
+dist-supp
+dist-preprint

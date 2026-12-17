@@ -1,0 +1,6 @@
+[
+ {"from": 365, "to": 372, "box": [150, 135, 120, 120], "_": "a shopper's face in profile, left of the aisle, where Vision boxes the shelf beside him (GPT-6.1 Sol)"},
+ {"from": 370, "to": 376, "box": [320, 135, 120, 120], "_": "the same shopper"},
+ {"from": 374, "to": 390, "box": [410, 130, 160, 130], "_": "the same shopper"},
+ {"from": 299, "to": 309, "box": [235, 140, 95, 95], "_": "a shopper by the column, left of the aisle (GPT-6.1 Sol, 303)"}
+]

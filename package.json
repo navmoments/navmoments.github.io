@@ -1,0 +1,32 @@
+{
+  "name": "project-page",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The paper's project page (Vite + React + TypeScript); see README.md",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "typecheck": "tsc",
+    "preview": "vite preview",
+    "supp": "tsc && vite build --mode supp",
+    "preprint": "tsc && vite build --mode preprint",
+    "preview:preprint": "vite preview --mode preprint --outDir dist-preprint",
+    "data": "python3 scripts/build_data.py",
+    "walks": "python3 scripts/build_walks.py",
+    "assets": "node scripts/build_assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

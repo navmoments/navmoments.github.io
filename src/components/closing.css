@@ -1,0 +1,10 @@
+.bib { position: relative; max-width: 860px; }
+.bib pre { margin: 0; padding: 20px 22px; border-radius: var(--r-panel); background: var(--c-panel); overflow-x: auto; font-size: 13.5px; line-height: 1.65; }
+.bib .btn { position: absolute; right: 12px; top: 12px; height: 32px; padding: 0 12px; font-size: 13px; }
+
+.footer { padding: 36px 0 56px; border-top: 1px solid var(--c-line); font-size: 13.5px; }
+.footer p + p { margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .bib .btn { position: static; margin-top: 10px; }
+}

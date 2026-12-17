@@ -1,0 +1,81 @@
+/* The three questions in three columns, their tasks under them; then where the keys come from. */
+.qsec { border-top: 0; padding-top: 96px; }
+.q-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-bottom: 52px; }
+.q-intro .section-head { margin-bottom: 0; }
+.q-intro .section-head h2 { font-size: clamp(34px, 4.4vw, 52px); letter-spacing: -0.035em; line-height: 1.02; font-weight: 740; }
+.abstract { padding-top: 6px; }
+.abstract p { font-size: 15px; line-height: 1.65; color: var(--c-ink-2); }
+
+.qgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.qcol { display: flex; flex-direction: column; gap: 16px; }
+.qcol > header { padding: 22px 22px 18px; border-radius: 18px; background: var(--accent-card); position: relative; overflow: hidden; }
+.qcol > header::after { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%); }
+.qcol .ql { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); }
+.qcol .ql i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.qcol h3 { margin-top: 8px; font-size: 28px; line-height: 1.1; font-weight: 720; letter-spacing: -0.025em; }
+.qcol .given { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--c-ink-2); }
+
+.tcard { display: flex; flex-direction: column; border-radius: 18px; border: 1px solid var(--c-line); background: var(--c-bg); overflow: hidden; transition: box-shadow 0.25s, transform 0.25s var(--ease), border-color 0.25s; }
+.tcard:hover { box-shadow: 0 18px 44px rgba(22, 26, 34, 0.12); transform: translateY(-3px); border-color: transparent; }
+.tcard-pv { position: relative; display: block; width: 100%; text-align: left; cursor: pointer; }
+.pv { position: relative; aspect-ratio: 960 / 600; background: #0b0e14; overflow: hidden; }
+.pv > img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.tcard:hover .pv > img { transform: scale(1.03); }
+.pv .overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pv .ov-cands .cand { pointer-events: none; }
+.pv-inset { position: absolute; right: 8px; top: 8px; width: 34%; border-radius: 7px; overflow: hidden; box-shadow: 0 0 0 2px #fff; }
+.pv-inset img { width: 100%; aspect-ratio: 960 / 600; object-fit: cover; }
+.pv-inset b { position: absolute; left: 4px; bottom: 4px; padding: 0 6px; border-radius: 999px; background: rgba(8, 10, 16, 0.72); color: #fff; font-size: 10px; font-weight: 650; }
+.pv-plan {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; display: grid; gap: 2px; padding: 8px; border-radius: 10px;
+  background: rgba(10, 13, 20, 0.78); backdrop-filter: blur(6px); color: #dbe1ec; font-size: 10.5px; line-height: 1.35;
+}
+.pv-plan li { display: grid; grid-template-columns: 14px 1fr; gap: 6px; padding: 2px 4px; border-radius: 4px; transition: background 0.25s; }
+.pv-plan li span { color: #8c96aa; font-weight: 700; }
+.pv-plan li.cur { background: color-mix(in srgb, var(--c-sofar) 55%, transparent); color: #fff; }
+.pv-plan li.off { background: color-mix(in srgb, var(--c-bad) 50%, transparent); color: #fff; }
+.tcard-pv .try {
+  position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px;
+  background: #fff; color: #0b0e14; font-size: 12.5px; font-weight: 650; opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.25s var(--ease);
+}
+.tcard:hover .tcard-pv .try, .tcard-pv:focus-visible .try { opacity: 1; transform: none; }
+.qcol.q-sofar .tcard-pv .try { top: 10px; bottom: auto; }
+.tcard-pv .hint { position: absolute; right: 10px; top: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(8, 10, 16, 0.6); color: #e5e9f1; font-size: 11px; font-weight: 600; }
+.q-next .tcard-pv .hint, .q-sofar .tcard-pv .hint { display: none; }
+.tcard-text { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; flex: 1; }
+.tcard-name { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; }
+.tcard h4 { font-size: 17px; font-weight: 680; letter-spacing: -0.01em; }
+.tcard .asked { font-size: 13.5px; color: var(--c-ink-2); line-height: 1.4; }
+.tcard .does { font-size: 14px; line-height: 1.55; color: var(--c-ink-2); }
+.tcard .facts { margin-top: auto; display: grid; border-top: 1px solid var(--c-line); font-size: 13px; }
+.tcard .facts > div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--c-line); }
+.tcard .facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.tcard .facts dt { color: var(--c-muted); }
+.tcard .facts dd { color: var(--c-ink-2); }
+.tcard .facts dd::first-letter { text-transform: uppercase; }
+
+.keys { margin-top: 72px; }
+.keys-head { max-width: 760px; margin-bottom: 22px; }
+.keys-head h3 { font-size: 24px; letter-spacing: -0.02em; }
+.keys-head p { margin-top: 8px; font-size: 16px; color: var(--c-ink-2); }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.stages li { padding: 18px; border-radius: 16px; background: var(--c-panel); transition: transform 0.3s var(--ease), background 0.3s; }
+.stages li:hover { transform: translateY(-2px); background: var(--c-panel-2); }
+.stages .n { font-size: 12px; font-weight: 700; color: var(--c-muted); letter-spacing: 0.06em; }
+.stages h4 { margin-top: 8px; font-size: 15.5px; font-weight: 680; }
+.stages p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; color: var(--c-ink-2); }
+
+@media (max-width: 1080px) {
+  .qgrid { grid-template-columns: 1fr; }
+  .qcol { display: grid; grid-template-columns: 1fr 1fr; }
+  .qcol > header { grid-column: 1 / -1; }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .q-intro { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .qcol { grid-template-columns: 1fr; }
+  .stages { grid-template-columns: 1fr; }
+  .tcard-pv .try { opacity: 1; transform: none; }
+}
