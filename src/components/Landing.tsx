@@ -110,7 +110,7 @@ export default function Landing({ onWalk }: { onWalk: () => void }) {
             <a className="ld-btn" href="#leaderboard"><Glyph name="board" />Leaderboard</a>
             {!SUPP && config.links.map((l) => l.href
               ? <a key={l.label} className="ld-btn" href={l.href}><Glyph name={l.icon} />{l.label}</a>
-              : <span key={l.label} className="ld-btn off" aria-disabled="true" title="Coming soon"><Glyph name={l.icon} />{l.label}</span>)}
+              : <span key={l.label} className="ld-btn off" aria-disabled="true"><Glyph name={l.icon} />{l.label}<span className="soon">coming soon</span></span>)}
           </div>
         </div>
 

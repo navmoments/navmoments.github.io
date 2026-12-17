@@ -75,8 +75,8 @@ const edition = (preprint: boolean): Plugin => ({
 });
 
 // base "./": the built page works from any folder (a project site on GitHub Pages, a file server)
-// allowedHosts: the page may be shown through a Cloudflare quick tunnel (a leading dot allows every subdomain)
-const allowedHosts = [".trycloudflare.com"];
+// allowedHosts: hosts other than localhost a dev or preview server answers (a quick tunnel to show the page to someone)
+const allowedHosts = (process.env.ALLOWED_HOSTS ?? "").split(",").filter(Boolean);
 export default defineConfig(({ mode }) => mode === "supp"
   ? {
       base: "./", plugins: [edition(false), bare(), react(), head(), fromDisk()],

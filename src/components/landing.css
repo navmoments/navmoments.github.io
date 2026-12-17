@@ -50,7 +50,8 @@
 .ld-btn:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
 .ld-btn.primary { background: #fff; color: #0a0d13; box-shadow: none; }
 .ld-btn.primary:hover { background: #e6ecf8; }
-.ld-btn.off { opacity: 0.45; cursor: default; }
+.ld-btn.off { opacity: 0.6; cursor: default; }
+.ld-btn .soon { margin-left: 2px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: #d8deea; }
 .ld-btn.off:hover { transform: none; background: rgba(255, 255, 255, 0.1); }
 
 .ld-hud { display: grid; gap: 10px; align-self: end; margin-bottom: 6px; animation: rise-in 1s var(--ease) 0.7s backwards; }
@@ -105,6 +106,6 @@
   .ld-questions { grid-template-columns: 1fr; gap: 10px; }
   .ld-questions li { grid-template-columns: 92px 1fr; align-items: baseline; }
   .ld-questions .ld-stats { display: flex; }
-  .ld-cta .ld-btn.off { display: none; }
+  .ld-cta .ld-btn .soon { font-size: 10px; padding: 1px 6px; }
   .ld-rec { display: none; }
 }

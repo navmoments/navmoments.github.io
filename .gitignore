@@ -4,3 +4,4 @@ dist/
 *.sb-*
 dist-supp
 dist-preprint
+local.json

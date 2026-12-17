@@ -29,9 +29,10 @@ import build_data  # noqa: E402  (paper.json, the page's variants)
 P = build_data.P
 MIRROR = WS / "Results" / "mirror"
 CACHE = SITE / ".cache"
-HOST = "zj2631@ai4ce-planck.dyn.poly.edu"
-DATA = "/mnt/data/AmazonFAR/NavBench/data"
-TMP = "/mnt/data/OpenCodeWorkspace/tmp/walks"
+# where the footage is fetched from: this machine's own settings, ProjectPage/local.json (not in git): host, the ssh host
+# with the data; data, the data root there; tmp, a writable folder there. Only a build of the videos needs them.
+LOCAL = json.loads((SITE / "local.json").read_text()) if (SITE / "local.json").exists() else {}
+HOST, DATA, TMP = LOCAL.get("host", ""), LOCAL.get("data", "/data"), LOCAL.get("tmp", "/tmp/walks")
 # what differs between the sources: the processed frames the questions number are every stride-th recorded frame, rate
 # frames a second (both from processed_data/info.json), and the frame's size in the questions' pixels
 SOURCE = {"EgoWalk": {"stride": 25, "rate": 5, "size": (960, 600)},
@@ -232,6 +233,8 @@ def walk(W, B, ids):
 
 def source_video(W):
     """the walk's footage as a video, and the frame of the walk its first frame is"""
+    if not HOST:
+        raise SystemExit("build_walks: no ProjectPage/local.json with the host the footage is on (or run with --no-video)")
     ep = W["episode"]
     (CACHE / "video").mkdir(parents=True, exist_ok=True)
     if W.get("source", "EgoWalk") == "EgoWalk":

@@ -1,5 +1,5 @@
 {
-  "_doc": "What only the authors can say, edited by hand; everything else on the page is generated (scripts/build_data.py). The top level is the anonymous page (npm run build, and the supplement's copy, npm run supp, which also drops its status, links and citation); preprint, what the preprint's page says instead (npm run preprint), with the authors and their affiliations of preprint/authors.json and the PDF preprint/paper.pdf, both copied from the workspace (paper.json authors, affiliations; NavBenchPaper/preprint.pdf) by scripts/build_preprint.py and kept in this repo, so a clone builds the preprint alone; no other build ever holds them. authors: [{ name, url?, affiliations?: [1, 2], note?: '*' }], shown as 'Anonymous authors' while the list is empty; affiliations: names, numbered from 1; notes: lines under them ('* Equal contribution'). status: the line under the authors. links: the buttons under the title, in this order; a link without an href shows as not yet available, and href 'paper.pdf' is the preprint's PDF (preprint/paper.pdf), copied into the build; an arXiv URL there instead needs no PDF. bibtex: the entry to cite, or null for one written from the title, the authors (or Anonymous), the year and the status, or arxiv, the paper's arXiv identifier, when given.",
+  "_doc": "What only the authors can say, edited by hand; everything else on the page is generated (scripts/build_data.py). The top level is the anonymous page (npm run build, and the supplement's copy, npm run supp, which also drops its status, links and citation); preprint, what the preprint's page says instead (npm run preprint), with the authors and their affiliations of preprint/authors.json and the PDF preprint/paper.pdf, both copied from the workspace (paper.json authors, affiliations; NavBenchPaper/preprint.pdf) by scripts/build_preprint.py and kept in this repo, so a clone builds the preprint alone; no other build ever holds them. authors: [{ name, url?, affiliations?: [1, 2], note?: '*' }], shown as 'Anonymous authors' while the list is empty; affiliations: names, numbered from 1; notes: lines under them ('* Equal contribution'). status: the line under the authors. links: the buttons under the title, in this order; a link without an href shows as coming soon (Code: github.com/amazon-far/NavMoments, Data: huggingface.co/datasets/Amazon-FAR/navmoments-data, once public), and href 'paper.pdf' is the preprint's PDF (preprint/paper.pdf), copied into the build; an arXiv URL there instead needs no PDF. bibtex: the entry to cite, or null for one written from the title, the authors (or Anonymous), the year and the status, or arxiv, the paper's arXiv identifier, when given.",
   "status": "Under review",
   "year": 2026,
   "authors": [],
@@ -17,8 +17,8 @@
     "arxiv": "2612.25045",
     "links": [
       { "label": "Paper", "icon": "paper", "href": "https://arxiv.org/abs/2612.25045" },
-      { "label": "Code", "icon": "code", "href": "https://github.com/amazon-far/NavMoments" },
-      { "label": "Data", "icon": "data", "href": "https://huggingface.co/datasets/Amazon-FAR/navmoments-data" }
+      { "label": "Code", "icon": "code", "href": null },
+      { "label": "Data", "icon": "data", "href": null }
     ],
     "bibtex": null
   }
